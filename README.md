@@ -49,7 +49,7 @@ Rules:
 
 ## Look and feel
 
-The site uses the ISMOS design system, the same one as [libreriadesatoshi-web](https://github.com/LibreriadeSatoshi/libreriadesatoshi-web):
+The site uses the ISMOS design system, the same one as [web](https://github.com/ismos-xyz/web):
 
 - `src/styles/ismos/tokens.css` and `fonts.css` are copies of that repo's `src/styles/ismos/` (tokens keyed on Starlight's `data-theme` instead of `.dark`/`.light`). Fonts are self-hosted in `public/fonts/ismos/`. When the design system changes there, copy the files again.
 - `src/styles/custom.css` maps the tokens onto Starlight's `--sl-*` variables and restyles the few Starlight components that disagree with ISMOS (no pills, no card shadows, radius 4).

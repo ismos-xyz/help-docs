@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import markdoc from '@astrojs/markdoc';
 
-const REPO = 'https://github.com/LibreriadeSatoshi/moodle-help-docs';
+const REPO = 'https://github.com/ismos-xyz/help-docs';
 const MOODLE = 'https://campus.ismos.xyz';
 
 // https://astro.build/config
@@ -52,7 +52,7 @@ export default defineConfig({
 				pt: { label: 'Português', lang: 'pt-BR' },
 			},
 			social: [
-				{ icon: 'github', label: 'GitHub', href: 'https://github.com/LibreriadeSatoshi' },
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/ismos-xyz' },
 				{ icon: 'external', label: 'Campus', href: MOODLE },
 			],
 			editLink: { baseUrl: `${REPO}/edit/main/` },
