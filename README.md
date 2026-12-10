@@ -55,6 +55,10 @@ The site uses the ISMOS design system, the same one as [libreriadesatoshi-web](h
 
 Netlify, from `netlify.toml` (`npm run build` → `dist/`). `docs.ismos.xyz` is a CNAME (Cloudflare DNS, proxy off) to the Netlify site.
 
+## CI
+
+`.github/workflows/gitleaks.yml` scans the whole git history for secrets (API keys, tokens, passwords) on every pull request and every push to `main`, and fails if it finds one. It runs the gitleaks binary pinned to a version and checked against its checksum (the official gitleaks-action needs a paid license on organization repos). To bump it, change `GITLEAKS_VERSION`. To run the same scan locally: `gitleaks git --redact .`
+
 ## TODO
 
 - Open Graph / social preview image (the ISMOS lockup lives in the web repo's `public/media-kit/logos/`; needs a PNG for OG).
