@@ -4,6 +4,8 @@ Public help docs for the ISMOS course platform (Moodle), served at **https://doc
 
 Built with [Astro](https://astro.build) + [Starlight](https://starlight.astro.build) and authored in [Markdoc](https://markdoc.dev) (`.mdoc`). Jira: ENG-453.
 
+To edit or add guides, see **[CONTRIBUTING.md](CONTRIBUTING.md)**: it covers the whole flow from the GitHub website, with no install.
+
 ## Develop
 
 ```sh
