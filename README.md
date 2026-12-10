@@ -20,27 +20,31 @@ Node 22+ (see `.nvmrc`).
 ```
 src/content/docs/
 ├── index.mdoc                 # Spanish landing (default locale, served at /)
-├── acceso/                    # Spanish topics → /acceso/<slug>/
-├── cuenta/
+├── access/                    # Spanish topics → /access/<slug>/
+├── account/
+├── teachers/
 ├── en/                        # English mirror → /en/...
 │   ├── index.mdoc
-│   ├── acceso/                # same file names as Spanish → /en/acceso/<slug>/
-│   └── cuenta/
+│   ├── access/                # same file names as Spanish → /en/access/<slug>/
+│   ├── account/
+│   └── teachers/
 └── pt/                        # Portuguese (pt-BR) mirror → /pt/...
 ```
 
 Rules:
 
 - **Spanish is the source of truth** (default locale). Every topic must exist in all three languages (Spanish, English, Portuguese); keep the **same file name** under `en/` and `pt/` so Starlight can pair them. If a translation is missing, Starlight shows the Spanish one with a notice.
-- URLs follow the file path in every locale (`/acceso/login-nostr/`, `/en/acceso/login-nostr/`, `/pt/acceso/login-nostr/`). Do **not** override `slug` in translated pages: Starlight pairs translations by path, and a custom slug breaks the pairing and produces duplicate fallback pages.
-- Sidebar sections are auto-generated from the directories (`acceso`, `cuenta`). Order pages with `sidebar: { order: N }` in the frontmatter. New sections: add a directory and register it in `astro.config.mjs` with its English and Portuguese labels.
+- **Directory and file names are in English** in every locale, Spanish included, so the project structure and the URLs are the same everywhere. Only the content (titles, text, sidebar labels) is translated.
+- URLs follow the file path in every locale (`/access/login-nostr/`, `/en/access/login-nostr/`, `/pt/access/login-nostr/`). Do **not** override `slug` in translated pages: Starlight pairs translations by path, and a custom slug breaks the pairing and produces duplicate fallback pages.
+- Sidebar sections are auto-generated from the directories (`access`, `account`, `teachers`). Order pages with `sidebar: { order: N }` in the frontmatter. New sections: add a directory and register it in `astro.config.mjs` with its Spanish label and its English and Portuguese translations.
+- The pages were first published under Spanish paths (`/acceso/...`, `/cuenta/...`, `/profesores/...`). `public/_redirects` sends those to the English paths with a 301; add a line there whenever you rename or move a page.
 - Use Starlight components as Markdoc tags: `{% aside type="tip" %}`, `{% steps %}`, `{% tabs %}`, `{% linkcard /%}`, `{% cardgrid %}`. See https://starlight.astro.build/guides/authoring-content/#markdoc
 
 ## Adding a topic
 
-1. Create `src/content/docs/<seccion>/<nombre>.mdoc` in Spanish with `title`, `description` and `sidebar.order`.
-2. Create `src/content/docs/en/<seccion>/<nombre>.mdoc` in English and `src/content/docs/pt/<seccion>/<nombre>.mdoc` in Portuguese with the same fields (same file name, no `slug`).
-3. Link between pages with absolute paths (`/acceso/login-nostr/`, `/en/acceso/login-nostr/`, `/pt/acceso/login-nostr/`).
+1. Create `src/content/docs/<section>/<name>.mdoc` in Spanish with `title`, `description` and `sidebar.order`.
+2. Create `src/content/docs/en/<section>/<name>.mdoc` in English and `src/content/docs/pt/<section>/<name>.mdoc` in Portuguese with the same fields (same file name, no `slug`).
+3. Link between pages with absolute paths (`/access/login-nostr/`, `/en/access/login-nostr/`, `/pt/access/login-nostr/`).
 4. `npm run build` must pass with no warnings.
 
 ## Look and feel
@@ -58,5 +62,5 @@ Netlify, from `netlify.toml` (`npm run build` → `dist/`). `docs.ismos.xyz` is 
 ## TODO
 
 - Open Graph / social preview image (the ISMOS lockup lives in the web repo's `public/media-kit/logos/`; needs a PNG for OG).
-- Sections `cursos/` (enrolment, certificates) once the flows are confirmed with the team.
+- Section `courses/` (enrolment, certificates) once the flows are confirmed with the team.
 - Contact channel for the "escríbenos / contact us" mentions (support email or form).

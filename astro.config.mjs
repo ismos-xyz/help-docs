@@ -61,17 +61,17 @@ export default defineConfig({
 				{
 					label: 'Acceso',
 					translations: { en: 'Access', pt: 'Acesso' },
-					items: [{ autogenerate: { directory: 'acceso' } }],
+					items: [{ autogenerate: { directory: 'access' } }],
 				},
 				{
 					label: 'Cuenta',
 					translations: { en: 'Account', pt: 'Conta' },
-					items: [{ autogenerate: { directory: 'cuenta' } }],
+					items: [{ autogenerate: { directory: 'account' } }],
 				},
 				{
 					label: 'Profesores',
 					translations: { en: 'Teachers', pt: 'Professores' },
-					items: [{ autogenerate: { directory: 'profesores' } }],
+					items: [{ autogenerate: { directory: 'teachers' } }],
 				},
 			],
 		}),
